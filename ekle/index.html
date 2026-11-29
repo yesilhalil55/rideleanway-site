@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leanway'de arkadaş daveti</title>
+  <meta name="description" content="Bir arkadaşın seni Leanway'de ekibine çağırıyor. One more curve.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .invite { max-width: 440px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 18px; }
+    .invite h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; line-height: 1; margin: 0; color: #0E2A36; }
+    .invite p { margin: 0; color: #5B6C76; line-height: 1.55; }
+    .tag { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #0B4F6C; }
+    .tag::before { content: ''; width: 24px; height: 5px; background: #E3A72F; transform: skewX(-24deg); border-radius: 1px; }
+    .handle { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; color: #0B4F6C; }
+    .btn { display: block; text-align: center; text-decoration: none; background: #0B4F6C; color: #fff; border-radius: 22px 8px 22px 22px; padding: 17px 20px; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1.5px; }
+    .steps { background: #fff; border-radius: 22px 8px 22px 22px; padding: 18px 20px; box-shadow: 0 8px 24px rgba(14,42,54,0.06); }
+    .steps ol { margin: 8px 0 0; padding-left: 20px; color: #0E2A36; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <header class="top"><a href="/"><img src="/icon.png" alt=""><span>Leanway</span></a></header>
+  <main class="invite">
+    <span class="tag">DAVET</span>
+    <h1>Seni ekibine çağırıyor</h1>
+    <div class="handle" id="handle"></div>
+    <p>Leanway, motorcular için virajlı rotalar, garaj ve sürüş anıları uygulaması. Uygulama telefonunda yüklüyse aşağıdaki düğmeye dokun, arkadaşlık isteği tek dokunuşla gider.</p>
+    <a class="btn" id="open" href="leanway://ekle">UYGULAMADA AÇ</a>
+    <div class="steps">
+      <strong>Uygulama açılmadıysa</strong>
+      <ol>
+        <li>Leanway'i yükle (şimdilik davetle: iPhone için TestFlight, Android için APK linkini arkadaşından iste).</li>
+        <li>Uygulamada <b>Ekip › Ekle › Kullanıcı adıyla ara</b>'ya dokun.</li>
+        <li><b id="handle2">kullanıcı adını</b> yaz ve istek gönder.</li>
+      </ol>
+    </div>
+    <p style="font-size:13px">One more curve.</p>
+  </main>
+  <script>
+    (function () {
+      var u = (new URLSearchParams(location.search).get('u') || '').toLowerCase().replace(/[^a-z0-9._]/g, '').slice(0, 24);
+      if (!u) return;
+      document.getElementById('handle').textContent = '@' + u;
+      document.getElementById('handle2').textContent = '@' + u;
+      var link = 'leanway://ekle?u=' + encodeURIComponent(u);
+      document.getElementById('open').href = link;
+    })();
+  </script>
+</body>
+</html>
