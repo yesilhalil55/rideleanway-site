@@ -44,6 +44,8 @@ a { color: var(--petrol); }
   border: 1px solid rgba(255,255,255,0.35); border-radius: 22px 8px 22px 22px;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase;
 }
+a.badge { color: #fff; text-decoration: none; }
+a.badge:hover { background: rgba(255,255,255,0.1); }
 .hero footer { max-width: 640px; width: 100%; margin: 48px auto 0; display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--on-petrol-muted); }
 .hero footer a { color: var(--on-petrol-muted); }
 

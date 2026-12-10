@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leanway Beta — İlk sürücülerden ol</title>
+  <meta name="description" content="Leanway, motorculara en hızlı değil en keyifli yolu gösteren uygulama. Beta başlıyor: iPhone ve Android'de yayından önce dene.">
+  <meta property="og:title" content="Leanway Beta — İlk sürücülerden ol">
+  <meta property="og:description" content="Motorcular için virajlı rotalar, sürüş kaydı, garaj ve ekip. Beta için başvur.">
+  <meta property="og:image" content="https://rideleanway.com/icon.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .b-display { font-family: 'Manrope', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+    .b-hero { background: var(--petrol); color: #fff; padding: 28px 24px 0; overflow: hidden; }
+    .b-wrap { max-width: 1040px; margin: 0 auto; }
+    .b-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .b-nav a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+    .b-nav img { width: 44px; height: 44px; border-radius: 12px 4px 12px 12px; }
+    .b-nav .name { font-size: 22px; }
+    .b-nav .tag { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; color: var(--hardal); }
+    .b-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 48px; align-items: end; padding-top: 56px; }
+    .b-visor { width: 56px; height: 9px; background: var(--hardal); transform: skewX(-24deg); border-radius: 2px; margin-bottom: 20px; }
+    .b-hero h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.02; margin: 0 0 20px; }
+    .b-hero h1 span { color: var(--hardal); }
+    .b-lead { font-size: 19px; line-height: 1.55; color: var(--krem); max-width: 540px; margin: 0 0 32px; }
+    .b-cta { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 64px; }
+    .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 14px 24px; border-radius: 22px 8px 22px 22px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.06em; text-decoration: none; }
+    .btn-main { background: var(--hardal); color: var(--ink); }
+    .btn-main:hover { background: #F0B947; }
+    .btn-ghost { color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.4); }
+    .btn-ghost:hover { box-shadow: inset 0 0 0 2px #fff; }
+    .b-phone { justify-self: center; width: 280px; padding: 10px; background: var(--ink); border-radius: 40px 40px 0 0; box-shadow: 0 -10px 60px rgba(0,0,0,0.3); }
+    .b-phone img { display: block; width: 100%; border-radius: 32px 32px 0 0; aspect-ratio: 260 / 420; object-fit: cover; object-position: top; }
+    .b-sec { padding: 72px 24px; }
+    .b-sec h2 { font-size: clamp(30px, 4vw, 40px); margin: 0 0 8px; }
+    .b-sec .sub { color: var(--ink-muted); font-size: 17px; margin: 0 0 32px; }
+    .b-label { display: flex; align-items: center; gap: 12px; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; color: var(--petrol); margin-bottom: 12px; }
+    .b-label::before { content: ""; width: 28px; height: 7px; background: var(--hardal); transform: skewX(-24deg); border-radius: 2px; }
+    .b-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .b-card { background: var(--raised); border-radius: 24px 8px 24px 24px; padding: 24px; box-shadow: 0 8px 24px rgba(14,42,54,0.06); }
+    .b-card h3 { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 19px; margin: 16px 0 6px; }
+    .b-card p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+    .b-ico { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #EFE8DA; border-radius: 14px 5px 14px 14px; }
+    .b-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+    .b-step { background: var(--raised); border-radius: 24px 8px 24px 24px; padding: 24px; }
+    .b-step b { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--petrol); color: #fff; font-family: 'Manrope', sans-serif; margin-bottom: 14px; }
+    .b-step h3 { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 18px; margin: 0 0 6px; }
+    .b-step p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+    .b-note { margin-top: 24px; font-size: 14px; color: var(--ink-muted); }
+    .b-final { background: var(--krem); }
+    .b-final .b-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .b-final h2 { margin: 0; }
+    .b-final .btn-main { background: var(--petrol); color: #fff; }
+    .b-final .btn-main:hover { background: var(--petrol-deep); }
+    .b-foot { padding: 28px 24px; font-size: 14px; color: var(--ink-muted); }
+    .b-foot .b-wrap { display: flex; flex-wrap: wrap; gap: 20px; }
+    @media (max-width: 860px) {
+      .b-grid { grid-template-columns: 1fr; gap: 8px; }
+      .b-cta { padding-bottom: 40px; }
+      .b-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .b-steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .b-cards { grid-template-columns: 1fr; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="b-hero">
+    <div class="b-wrap">
+      <nav class="b-nav">
+        <a href="/"><img src="/icon.png" alt=""><span class="b-display name">leanway</span></a>
+        <span class="tag">BETA</span>
+      </nav>
+      <div class="b-grid">
+        <div>
+          <div class="b-visor" aria-hidden="true"></div>
+          <h1 class="b-display">En hızlı yol değil.<br><span>En keyifli yol.</span></h1>
+          <p class="b-lead">Leanway, motorcular için dağ, orman ve sahil yollarını öneren; sürüşünü, motorunu ve ekibini tek yerde toplayan uygulama. Yayından önce denemek, yolda kullanmak ve fikrini söylemek için beta grubuna katıl.</p>
+          <div class="b-cta">
+            <a class="btn btn-main" href="https://ig.me/m/rideleanway">Instagram'dan DM at</a>
+            <a class="btn btn-ghost" href="mailto:halil@rideleanway.com?subject=Leanway%20Beta&amp;body=Merhaba%2C%20Leanway%20betas%C4%B1na%20kat%C4%B1lmak%20istiyorum.%0A%0ATelefonum%20(iPhone%20%2F%20Android)%3A%20%0AMotorum%3A%20">E-posta gönder</a>
+          </div>
+        </div>
+        <div class="b-phone">
+          <img src="/beta/rota-ekrani.png" alt="Leanway rota arama ekranı: Darlık Barajı'ndan Şile'ye virajlı, hızlı ve farklı yol seçenekleri">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="b-sec">
+    <div class="b-wrap">
+      <div class="b-label">NE YAPAR?</div>
+      <h2 class="b-display">Motorcunun ihtiyacı, tek uygulamada.</h2>
+      <p class="sub">Beta sürümünde bunların hepsi var; her hafta yenileri geliyor.</p>
+      <div class="b-cards">
+        <div class="b-card">
+          <div class="b-ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B4F6C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19c4 0 3-5 6-5s3 4 5 2-2-6 0-9"/></svg></div>
+          <h3>Virajlı rotalar</h3>
+          <p>Otoban değil; dağ, orman ve sahil yolları. Az, orta ya da çok viraj, sen seç.</p>
+        </div>
+        <div class="b-card">
+          <div class="b-ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B4F6C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <h3>Sürüş ve anılar</h3>
+          <p>Yolu kaydet, fotoğrafı çektiğin yere iğnele, sürüşünü hikâyende paylaş.</p>
+        </div>
+        <div class="b-card">
+          <div class="b-ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B4F6C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.6-.4-.4-2.6z"/></svg></div>
+          <h3>Garaj ve bakım</h3>
+          <p>Motorun, km'si ve bakım kayıtları. Sıradaki bakım yaklaşınca haber verir.</p>
+        </div>
+        <div class="b-card">
+          <div class="b-ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B4F6C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 14.5c3 0 6 1.5 6 4.5"/></svg></div>
+          <h3>Ekip</h3>
+          <p>Arkadaşlarınla mesajlaş, sürüşü planla, yolda telsizle konuş.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="b-sec" style="padding-top: 0">
+    <div class="b-wrap">
+      <div class="b-label">NASIL KATILIRIM?</div>
+      <h2 class="b-display">Üç adımda yola çık.</h2>
+      <p class="sub">Beta ücretsiz. iPhone ve Android'de çalışır.</p>
+      <div class="b-steps">
+        <div class="b-step"><b>1</b><h3>Bize yaz</h3><p>Instagram'dan <strong>@rideleanway</strong>'e "BETA" yaz ya da e-posta gönder.</p></div>
+        <div class="b-step"><b>2</b><h3>Telefonunu ve motorunu söyle</h3><p>iPhone mu Android mi, hangi motoru sürüyorsun? Daveti ona göre hazırlıyoruz.</p></div>
+        <div class="b-step"><b>3</b><h3>Davetin gelsin</h3><p>iPhone'da TestFlight daveti, Android'de kurulum bağlantısı gelir. Kur ve sür.</p></div>
+      </div>
+      <p class="b-note">Beta bir deneme sürümüdür; hatalar çıkabilir. Bulduğun her şeyi bize yazman uygulamayı daha iyi yapıyor.</p>
+    </div>
+  </section>
+
+  <section class="b-sec b-final">
+    <div class="b-wrap">
+      <h2 class="b-display">One more curve.</h2>
+      <a class="btn btn-main" href="https://ig.me/m/rideleanway">Beta için DM at</a>
+    </div>
+  </section>
+
+  <footer class="b-foot">
+    <div class="b-wrap">
+      <a href="/">Ana sayfa</a>
+      <a href="/gizlilik/">Gizlilik Politikası</a>
+      <a href="https://instagram.com/rideleanway">Instagram</a>
+      <a href="mailto:halil@rideleanway.com">halil@rideleanway.com</a>
+    </div>
+  </footer>
+</body>
+</html>
